@@ -1,15 +1,96 @@
-# Build artifacts
+# C / CUDA build artifacts
 *.o
-*.out
+*.a
 *.so
+*.dylib
+*.out
+*.d
+*.obj
+*.lib
+*.exe
+*.pdb
+*.ptx
+*.sass
+build/
+/main
+
+# llm.c binaries built by the top-level Makefile
+/llm.c/train_gpt2
+/llm.c/test_gpt2
+/llm.c/train_gpt2cu
+/llm.c/test_gpt2cu
+/llm.c/train_gpt2fp32cu
+/llm.c/test_gpt2fp32cu
+/llm.c/profile_gpt2cu
+/llm.c/dev/test/test_dataloader
+
+# llm.c/dev/cuda binaries (built from same-named .cu files)
+/llm.c/dev/cuda/adamw
+/llm.c/dev/cuda/attention_backward
+/llm.c/dev/cuda/attention_forward
+/llm.c/dev/cuda/classifier_fused
+/llm.c/dev/cuda/crossentropy_forward
+/llm.c/dev/cuda/crossentropy_softmax_backward
+/llm.c/dev/cuda/encoder_backward
+/llm.c/dev/cuda/encoder_forward
+/llm.c/dev/cuda/fused_residual_forward
+/llm.c/dev/cuda/gelu_backward
+/llm.c/dev/cuda/gelu_forward
+/llm.c/dev/cuda/global_norm
+/llm.c/dev/cuda/layernorm_backward
+/llm.c/dev/cuda/layernorm_forward
+/llm.c/dev/cuda/matmul_backward
+/llm.c/dev/cuda/matmul_backward_bias
+/llm.c/dev/cuda/matmul_forward
+/llm.c/dev/cuda/nccl_all_reduce
+/llm.c/dev/cuda/permute
+/llm.c/dev/cuda/residual_forward
+/llm.c/dev/cuda/softmax_forward
+/llm.c/dev/cuda/trimat_forward
 
 # Python
 venv/
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 
-# Model weights / data
+# Model weights
 *.bin
 *.ckpt
 *.pt
 *.pth
+*.safetensors
+*.onnx
+*.gguf
+
+# Training / evaluation outputs
+wandb/
+*.log
+/nanoGPT/out*/
+/llm.c/log_*/
+/llm.c/pylog_*/
+
+# Downloaded / tokenized datasets and external checkouts
+/llm.c/cudnn-frontend/
+/llm.c/dev/data/tinyshakespeare/
+/llm.c/dev/data/tinystories/
+/llm.c/dev/data/fineweb10B/
+/llm.c/dev/data/fineweb100B/
+/llm.c/dev/data/edu_fineweb10B/
+/llm.c/dev/data/edu_fineweb100B/
+/llm.c/dev/data/hellaswag/
+/llm.c/dev/data/mmlu/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
