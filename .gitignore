@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+*.out
+*.so
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Model weights / data
+*.bin
+*.ckpt
+*.pt
+*.pth
